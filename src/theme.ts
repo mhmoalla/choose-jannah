@@ -1,4 +1,4 @@
-/** Colours sampled from the mockup. */
+/** Colours sampled from the mockup. Some are a little darker so text and buttons stay readable. */
 export const colors = {
   screen: '#FEFEFE', // same white as the GIF backgrounds, so they blend in
   outside: '#E0F0DC',
@@ -6,15 +6,18 @@ export const colors = {
   text: '#0B0C02',
   muted: '#565554',
   divider: '#D2D2D5',
-  ring: '#B4B4B4',
+  ring: '#868686',
   streak: '#FD5205',
   focus: '#3B029F',
   focusBg: '#E6D9FC',
+  badge: '#C9320A',
+  water: '#1583B5',
+  waterSoft: '#D5EDF7',
 } as const;
 
 export const themes = {
-  jannah: { main: '#04ADA5', edge: '#015A52', soft: '#CEF1EB', onSoft: '#02503C', label: '#0A2A0F' },
-  health: { main: '#FE6A04', edge: '#C12900', soft: '#FDE5D2', onSoft: '#FD5A05', label: '#FD5205' },
+  jannah: { main: '#028C85', edge: '#015A52', soft: '#CEF1EB', onSoft: '#02503C', label: '#0A2A0F' },
+  health: { main: '#E65400', edge: '#C12900', soft: '#FDE5D2', onSoft: '#B33A00', label: '#B33A00' },
   soul: { main: '#1DA420', edge: '#035902', soft: '#DFF5CF', onSoft: '#003C05', label: '#002A02' },
 } as const;
 

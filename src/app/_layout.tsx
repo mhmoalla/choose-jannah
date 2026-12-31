@@ -6,7 +6,11 @@ import { StatusBar } from 'expo-status-bar';
 import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Celebration } from '@/components/celebration';
+import { GardenNews } from '@/components/garden-news';
+import { Sheets } from '@/components/sheets';
 import { TabButton, tabs } from '@/components/tab-button';
+import { StoreProvider } from '@/state';
 import { colors } from '@/theme';
 
 export default function RootLayout() {
@@ -20,16 +24,23 @@ export default function RootLayout() {
   return (
     <View style={[styles.root, onDesktop && styles.desktop]}>
       <StatusBar style="dark" />
-      <Tabs style={onDesktop ? styles.phoneFrame : styles.phone}>
-        <TabSlot style={styles.slot} />
-        <TabList style={[styles.tabBar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-          {tabs.map((tab) => (
-            <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
-              <TabButton tab={tab} />
-            </TabTrigger>
-          ))}
-        </TabList>
-      </Tabs>
+      <StoreProvider>
+        <View style={onDesktop ? styles.phoneFrame : styles.phone}>
+          <Tabs style={styles.phone}>
+            <TabSlot style={styles.slot} />
+            <TabList style={[styles.tabBar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+              {tabs.map((tab) => (
+                <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
+                  <TabButton tab={tab} />
+                </TabTrigger>
+              ))}
+            </TabList>
+          </Tabs>
+          <Sheets />
+          <GardenNews />
+          <Celebration />
+        </View>
+      </StoreProvider>
     </View>
   );
 }
