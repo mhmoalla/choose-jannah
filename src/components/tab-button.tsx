@@ -7,7 +7,7 @@ import { Icon, type IconName } from './icon';
 import { Txt } from './ui';
 
 export const tabs = [
-  { name: 'jannah', href: '/', label: 'Jannah', icon: 'tree', activeIcon: 'tree' },
+  { name: 'jannah', href: '/', label: 'My Jannah', icon: 'tree', activeIcon: 'tree' },
   { name: 'health', href: '/health', label: 'Health', icon: 'heartLine', activeIcon: 'heart' },
   { name: 'soul', href: '/soul', label: 'Soul', icon: 'moon', activeIcon: 'moon' },
 ] as const satisfies readonly { name: ThemeName; href: string; label: string; icon: IconName; activeIcon: IconName }[];
